@@ -42,7 +42,7 @@ do {
             throw CreationError.invalidName
         }
         if kind.isOffice && !OfficeAvailability().availableKinds.contains(kind) {
-            respond(HelperResponse(error: "未检测到对应的 Office / WPS，请刷新应用检测。"))
+            respond(HelperResponse(error: "未检测到支持此格式的办公应用，请刷新应用检测。"))
             exit(0)
         }
         let executable = URL(fileURLWithPath: CommandLine.arguments[0]).standardizedFileURL

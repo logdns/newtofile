@@ -6,7 +6,7 @@
 
 [English](README.en.md) · [下载预览版](https://github.com/logdns/newtofile/releases) · [GitHub](https://github.com/logdns/newtofile) · [官方网站](https://www.xinai.de/) · [更新记录](CHANGELOG.md)
 
-> v0.2.4 公开包使用 NewToFile 独立证书自签名，仍为未公证预览版。请阅读安装限制，勿关闭系统安全保护。
+> v0.2.5 公开包使用 NewToFile 独立证书自签名，仍为未公证预览版。请阅读安装限制，勿关闭系统安全保护。
 
 [首次打不开？两种解决方法](#macos-首次打不开两种解决方法) · [启用 Finder 右键扩展（图文）](#启用-finder-右键扩展图文)
 
@@ -29,8 +29,8 @@
 ## 功能
 
 - 支持 TXT、Markdown、RTF、JSON、CSV、HTML。
-- 检测到 Microsoft Word、Excel、PowerPoint 时，分别显示 DOCX、XLSX、PPTX；检测到 WPS 时显示全部三种办公格式。
-- 办公文件使用真实 OOXML 模板：一页空白 Word 文档、一个空白 Excel 工作表、一张 16:9 空白幻灯片。不是只有后缀的空文件。
+- 检测到 Microsoft Word、Excel、PowerPoint 时，分别显示 DOCX、XLSX、PPTX；WPS 或 LibreOffice 均启用这三种格式。
+- 检测到 LibreOffice 时，还可新建 Writer（ODT）、Calc（ODS）、Impress（ODP）文件。办公文件都使用真实的 OOXML 或 OpenDocument 空白模板。
 - 同名文件自动追加 ` 2`、` 3` 等序号，不覆盖原文件或符号链接；可选创建后直接打开，否则在 Finder 中选中新文件。
 - 右键单个文件夹时在该文件夹内创建；右键文件时在其所在文件夹创建；空白处右键使用当前文件夹。
 - 外接磁盘挂载后自动更新 Finder 扩展监听范围。只读磁盘、系统保护位置和没有写权限的目录不能创建。
@@ -118,7 +118,7 @@ open "/Applications/NewToFile.app"
 
 图片来源与验证边界见 [截图说明](docs/screenshots/README.md)。
 
-安装 Microsoft Office（含 Microsoft 365）或 WPS 后，点击格式区域的刷新按钮或「设置与扩展 → 重新检测」，并重新打开 Finder 右键菜单。Word、Excel、PowerPoint 分别启用 DOCX、XLSX、PPTX；WPS 启用全部三种格式。NewToFile 先查询 macOS 已注册的应用，再检查 `/Applications` 和 `~/Applications` 中标准名称的应用包及其 Bundle ID。若应用放在其他位置且未被系统识别，请先在 Finder 中打开该办公应用一次，再重新检测。
+安装 Microsoft Office（含 Microsoft 365）、WPS 或 LibreOffice 后，点击格式区域的刷新按钮或「设置与扩展 → 重新检测」，并重新打开 Finder 右键菜单。NewToFile 先查询 macOS 已注册的应用，再检查 `/Applications` 和 `~/Applications` 中标准名称的应用包及其 Bundle ID。若应用放在其他位置且未被系统识别，请先在 Finder 中打开该办公应用一次，再重新检测。「创建后打开」使用 macOS 的默认文件关联；同时安装多个办公套件时，不会强制使用 LibreOffice。
 
 偏好设置保存在 `~/Library/Application Support/NewToFile/preferences.json`。第一次升级到 MyGo 界面时，会读取旧版的保存位置和「创建后打开」偏好，不更改原偏好数据。
 
@@ -136,7 +136,7 @@ python3 scripts/test_app.py
 
 - Go 的 MyGo `ui.NewTester` 测试覆盖格式选择、分类、名称编辑、创建快捷键、位置切换、设置开关、双外观及最小窗口尺寸；另有请求解析和偏好持久化测试。
 - Swift 测试覆盖文件内容、同名保护、符号链接、32 路并发创建、非法名称和 Finder → App 请求编码。
-- Python 检查办公模板 ZIP 完整性、XML、内容类型及内部关系引用。此检查不替代在 Office / WPS 中实际打开文件的兼容性验收。
+- Python 检查 OOXML 和 OpenDocument 模板的 ZIP 完整性、XML 及包内引用。此检查不替代在办公应用中实际打开和保存。
 - `test_app.py` 在临时目录测试已打包的 Swift 文件服务，验证真实可用格式的创建、中文路径、同名保护和错误回执。需要先构建 App。
 - 预览脚本通过 MyGo 原生渲染器输出 `build/preview.png`、`build/preview-dark.png`、`build/preview-settings.png`；不需要屏幕录制权限，不创建用户文件、不读写用户偏好。另输出 `preview-forced-light.png`、`preview-forced-dark.png`，模拟系统与 App 外观相反的情况。静态预览不等于真实 AppKit 材质验收。
 
@@ -145,14 +145,14 @@ python3 scripts/test_app.py
 - 桌面空白处、普通文件夹、中文/空格/`&` 路径、外接可写磁盘分别新建 TXT。
 - 对单个文件夹、单个文件及多选同目录文件右键，确认目标位置正确。
 - 连续创建同名文件，确认原文件内容不变。
-- 未安装 Office / WPS 时不显示办公格式；安装对应应用后刷新并确认菜单变化。
-- 在 Word / Excel / PowerPoint 或 WPS 中实际打开新文件，确认无修复提示且能保存。
+- 未安装受支持的办公应用时不显示办公格式；安装对应应用后刷新并确认菜单变化。
+- 在 Microsoft Office、WPS 或 LibreOffice 中实际打开新文件，确认无修复提示且能保存。
 - 在只读目录创建，确认显示错误、不留下半成品。
 - 测试 App 已退出时从 Finder 发起创建，确认能打开 App 并保留目标路径。
 
 ## 签名与分发
 
-GitHub Releases 提供 Apple Silicon / Intel 分开的 ZIP 和 DMG 预览包，以及 `SHA256SUMS.txt`。v0.2.4 产物为独立证书自签名（v0.2.1 为 ad-hoc），**尚未通过 Apple 公证**，不是生产就绪的正式安装包。Gatekeeper 可能阻止启动，Finder 扩展在部分系统上可能要求有效的开发签名。Intel 包为交叉构建，尚需 Intel 实机验收。
+GitHub Releases 提供 Apple Silicon / Intel 分开的 ZIP 和 DMG 预览包，以及 `SHA256SUMS.txt`。v0.2.5 产物为独立证书自签名，**尚未通过 Apple 公证**，不是生产就绪的正式安装包。Gatekeeper 可能阻止启动，Finder 扩展在部分系统上可能要求有效的开发签名。Intel 包为交叉构建，尚需 Intel 实机验收。
 
 下载与电脑架构匹配的包，将 App 拖入「应用程序」。可先运行 `shasum -a 256 -c SHA256SUMS.txt` 核对同目录下载的全部资产。若系统提示无法验证开发者，优先从源码构建；仅对确认来源的 App 使用系统设置提供的「仍要打开」操作。不同 macOS 版本对未公证 App 的限制不同，此操作不保证可用。**不要全局禁用 Gatekeeper，也不要对整个下载目录递归移除隔离标记。**
 
@@ -196,8 +196,9 @@ Finder 扩展在沙盒中运行，只负责菜单和路径；通过 `newtofile:/
 - 本次审计范围、结果与限制：[安全审计记录](docs/security-audit.md)。
 - v0.2.3 关于链接的限定范围源码审查：[审计记录](docs/security-review-0.2.3.md)。
 - v0.2.4 办公应用检测的限定范围源码审查：[审计记录](docs/security-review-0.2.4.md)。
+- v0.2.5 LibreOffice 适配的限定范围源码审查：[审计记录](docs/security-review-0.2.5.md)。
 - 卸载：先禁用 Finder 扩展、退出菜单栏 App，再移除应用；如不需要保留偏好，可删除 `~/Library/Application Support/NewToFile/`。不要删除你创建的文档。
 
 [Version 0.2.1 validation record](docs/validation.md)
 
-[自签名说明与证书指纹](docs/self-signing.md) · [v0.2.4 验证记录](docs/validation-0.2.4.md)
+[自签名说明与证书指纹](docs/self-signing.md) · [v0.2.5 验证记录](docs/validation-0.2.5.md)

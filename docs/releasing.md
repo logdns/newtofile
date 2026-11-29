@@ -22,7 +22,8 @@ python3 scripts/test_app.py
 Validate both system appearances and both explicit opposite-system appearances.
 The MyGo tester validates rendered content, not the live AppKit compositor.
 Manually check Finder integration, privacy-denied folders, removable drives,
-Chinese input, and actual Office/WPS opening before declaring production-ready.
+Chinese input, and actual opening/saving in Microsoft Office, WPS and LibreOffice
+before declaring production-ready.
 
 For an externally sandboxed test run, set `NEWTOFILE_TEST_TMPDIR` to an allowed
 disposable directory; Swift's Foundation temporary directory may ignore `TMPDIR`.

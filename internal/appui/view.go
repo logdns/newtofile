@@ -143,13 +143,13 @@ func (m *Model) createPage(c *ui.Context) {
 			if len(m.VisibleKinds()) == 0 {
 				ui.Column(c).Padding(20).Gap(8).Radius(10).Background(t.Surface).Children(func() {
 					ui.Text(c, "暂未发现办公应用").FontWeight(600)
-					ui.Text(c, "安装 Office 或 WPS 后，刷新检测即可新建办公文档。").FontSize(12).TextColor(t.TextMuted)
+					ui.Text(c, "安装 Office、WPS 或 LibreOffice 后刷新检测。").FontSize(12).TextColor(t.TextMuted)
 				})
 			}
 			ui.Row(c).Gap(5).Children(func() {
 				ui.Box(c).Size(5, 5).Radius(3).Background(t.Success)
 				ui.Text(c, m.Office).FontSize(10).TextColor(t.TextMuted).SingleLine().Grow(1)
-				if ui.Button(c.Key("refresh"), "").Label("刷新应用检测").Tooltip("刷新 Office / WPS 检测").Disabled(m.Detecting).Padding(4).Children(func() {
+				if ui.Button(c.Key("refresh"), "").Label("刷新应用检测").Tooltip("刷新办公应用检测").Disabled(m.Detecting).Padding(4).Children(func() {
 					ui.Icon(c, refreshIcon).FontSize(13).TextColor(t.TextMuted)
 				}).Clicked() && m.Actions.Refresh != nil {
 					m.Actions.Refresh()

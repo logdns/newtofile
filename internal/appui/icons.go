@@ -28,9 +28,9 @@ func formatIcon(kind string) *ui.SVG {
 	switch kind {
 	case "json", "html":
 		return codeIcon
-	case "csv", "xlsx":
+	case "csv", "xlsx", "ods":
 		return tableIcon
-	case "pptx":
+	case "pptx", "odp":
 		return presentationIcon
 	default:
 		return documentIcon

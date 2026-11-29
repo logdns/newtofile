@@ -9,6 +9,7 @@ import (
 	"net/url"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 )
@@ -56,16 +57,13 @@ func (c Client) Call(request Request) (Response, error) {
 	return response, nil
 }
 
-var Kinds = []string{"txt", "md", "rtf", "json", "csv", "html", "docx", "xlsx", "pptx"}
+var TextKinds = []string{"txt", "md", "rtf", "json", "csv", "html"}
 
-func KnownKind(kind string) bool {
-	for _, value := range Kinds {
-		if kind == value {
-			return true
-		}
-	}
-	return false
-}
+var officeKinds = []string{"docx", "xlsx", "pptx", "odt", "ods", "odp"}
+
+func IsOfficeKind(kind string) bool { return slices.Contains(officeKinds, kind) }
+
+func KnownKind(kind string) bool { return slices.Contains(TextKinds, kind) || IsOfficeKind(kind) }
 
 // ParseURL never performs a write. Finder requests only prefill the visible form.
 func ParseURL(raw string) (Request, error) {

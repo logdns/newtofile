@@ -11,7 +11,7 @@ import (
 
 func testModel() *Model {
 	m := New(Preferences{Directory: "/Users/test/Desktop"})
-	m.Kinds = slices.Clone(filebridge.Kinds)
+	m.Kinds = append(m.Kinds, "docx", "xlsx", "pptx")
 	m.Office = "已检测到 WPS"
 	m.StandardDirectories = map[string]string{"Desktop": "/Users/test/Desktop", "Documents": "/Users/test/Documents", "Downloads": "/Users/test/Downloads"}
 	return m
@@ -97,6 +97,31 @@ func TestMissingOfficeShowsUsefulEmptyState(t *testing.T) {
 	tt := ui.NewTester(m.View, 820, 740)
 	if !tt.HasText("暂未发现办公应用") {
 		t.Fatalf("texts=%q", tt.Texts())
+	}
+}
+
+func TestLibreOfficeFormatsAreOfferedAndCreateOpenDocument(t *testing.T) {
+	m := testModel()
+	m.Kinds = append(m.Kinds, "odt", "ods", "odp")
+	m.Office = "已检测到 LibreOffice"
+	m.SelectCategory("office")
+	if want := []string{"docx", "xlsx", "pptx", "odt", "ods", "odp"}; !slices.Equal(m.VisibleKinds(), want) {
+		t.Fatalf("office filter=%v", m.VisibleKinds())
+	}
+	var request filebridge.Request
+	m.Actions.Create = func(value filebridge.Request) { request = value }
+	tester := ui.NewTester(m.View, 820, 740)
+	for _, title := range []string{"Writer 文档", "Calc 工作簿", "Impress 演示文稿"} {
+		if !tester.HasText(title) {
+			t.Fatalf("missing %q: %q", title, tester.Texts())
+		}
+	}
+	if err := tester.Click("Writer 文档"); err != nil {
+		t.Fatal(err)
+	}
+	tester.Key(ui.Cmd, ui.KeyEnter)
+	if request.Kind != "odt" || request.Directory != m.Directory {
+		t.Fatalf("creation request=%+v", request)
 	}
 }
 

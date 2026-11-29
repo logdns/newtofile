@@ -31,7 +31,7 @@ class PackagedAppTests(unittest.TestCase):
                     file = Path(created["path"])
                     self.assertEqual(file.parent, Path(directory))
                     self.assertEqual(file.suffix, "." + kind)
-                    if kind in ["docx", "xlsx", "pptx"]:
+                    if kind in ["docx", "xlsx", "pptx", "odt", "ods", "odp"]:
                         self.assertEqual(file.read_bytes(), (ROOT / f"Resources/Templates/blank.{kind}").read_bytes())
 
     def test_duplicate_and_invalid_name(self):
@@ -43,6 +43,15 @@ class PackagedAppTests(unittest.TestCase):
             self.assertEqual(Path(first["path"]).read_text(), "Do not overwrite")
             rejected = call(operation="create", kind="txt", name="../escape", directory=directory)
             self.assertIn("error", rejected)
+
+    def test_unavailable_office_formats_are_not_created(self):
+        available = call(operation="detect")["kinds"]
+        with tempfile.TemporaryDirectory() as directory:
+            for kind in ["docx", "xlsx", "pptx", "odt", "ods", "odp"]:
+                if kind not in available:
+                    with self.subTest(kind=kind):
+                        self.assertIn("error", call(operation="create", kind=kind, name="Note", directory=directory))
+            self.assertEqual(list(Path(directory).iterdir()), [])
 
 
 if __name__ == "__main__":

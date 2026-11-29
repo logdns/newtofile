@@ -75,7 +75,7 @@ final class FileCreatorTests: XCTestCase {
     }
 
     func testEachOfficeFormatCopiesRealZIPTemplate() throws {
-        for kind in [FileKind.docx, .xlsx, .pptx] {
+        for kind in FileKind.allCases where kind.isOffice {
             let file = try creator.create(kind: kind, name: "Document", directory: directory)
             let data = try Data(contentsOf: file)
             XCTAssertEqual(Array(data.prefix(4)), [0x50, 0x4b, 0x03, 0x04])

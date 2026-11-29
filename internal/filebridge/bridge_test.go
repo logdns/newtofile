@@ -28,3 +28,12 @@ func TestSettingsURL(t *testing.T) {
 		t.Fatalf("request=%+v err=%v", r, err)
 	}
 }
+
+func TestFinderURLAcceptsOpenDocumentFormats(t *testing.T) {
+	for _, kind := range []string{"odt", "ods", "odp"} {
+		request, err := ParseURL("newtofile://create?type=" + kind + "&directory=/tmp")
+		if err != nil || request.Kind != kind || request.Operation != "create" {
+			t.Fatalf("kind=%q request=%+v err=%v", kind, request, err)
+		}
+	}
+}

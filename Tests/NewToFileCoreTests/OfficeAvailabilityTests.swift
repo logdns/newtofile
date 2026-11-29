@@ -48,6 +48,27 @@ final class OfficeAvailabilityTests: XCTestCase {
         }
     }
 
+    func testRegisteredLibreOfficeAloneEnablesOOXMLAndOpenDocument() {
+        let availability = OfficeAvailability(applicationDirectories: []) { $0 == "org.libreoffice.script" }
+        XCTAssertEqual(availability.availableKinds, FileKind.allCases)
+        XCTAssertEqual(availability.description, "已检测到 LibreOffice")
+    }
+
+    func testUnregisteredLibreOfficeUsesMatchingBundleMetadata() throws {
+        try withApplicationsRoot { root in
+            try writeBundle("LibreOffice.app", identifier: "com.example.libreoffice", in: root)
+            let unknown = OfficeAvailability(applicationDirectories: [root]) { _ in false }
+            XCTAssertFalse(unknown.libreOffice)
+            XCTAssertEqual(unknown.availableKinds.filter(\.isOffice), [])
+        }
+        try withApplicationsRoot { root in
+            try writeBundle("LibreOffice.app", identifier: "org.libreoffice.script", in: root)
+            let detected = OfficeAvailability(applicationDirectories: [root]) { $0 == "com.microsoft.Word" }
+            XCTAssertEqual(detected.availableKinds, FileKind.allCases)
+            XCTAssertEqual(detected.description, "已检测到 Word、LibreOffice")
+        }
+    }
+
     private func withApplicationsRoot(_ test: (URL) throws -> Void) throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)

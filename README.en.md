@@ -15,8 +15,9 @@ and a bundled Swift helper performs file creation.
 Native-renderer previews use sanitized paths and omit AppKit window chrome.
 
 - Create TXT, Markdown, RTF, JSON, CSV and HTML in a selected folder.
-- Detect installed Word, Excel, PowerPoint or WPS and enable the corresponding
-  DOCX, XLSX and PPTX formats. Office documents use actual OOXML templates.
+- Detect Word, Excel and PowerPoint individually. WPS and LibreOffice each
+  enable DOCX, XLSX and PPTX. LibreOffice also enables native Writer (ODT),
+  Calc (ODS) and Impress (ODP) formats. Files use real blank templates.
 - Native folder picker, desktop/documents/downloads shortcuts, format filters,
   filename preview, menu bar entry and preferences.
 - System, light and dark appearances. Native vibrancy follows the system;
@@ -39,7 +40,7 @@ switch under NewToFile. Enable the entry belonging to NewToFile and verify the
 context menu; the implementation uses Finder Sync. Screenshot sources and
 limitations are documented in [the image index](docs/screenshots/README.md).
 
-**v0.2.4 packages use a dedicated certificate-backed self-signature, are not Apple notarized, and remain previews.**
+**v0.2.5 packages use a dedicated certificate-backed self-signature, are not Apple notarized, and remain previews.**
 The earlier v0.2.2 used a separate self-signed identity and v0.2.1 used ad-hoc signing; neither establishes Apple publisher trust.
 Gatekeeper may block launch; extension activation varies by macOS/signing state.
 Prefer building from source if needed. Only use the system's per-app Open Anyway
@@ -55,10 +56,11 @@ Chinese. `Cmd+Return` creates a file; `Cmd+,` opens preferences.
 
 If the extension is missing, toggle it, reopen Finder windows, and ensure you
 do not have multiple installed/running copies. After installing Microsoft Office
-(including Microsoft 365) or WPS, refresh detection in settings and reopen the
-Finder menu. NewToFile checks registered apps first, then checks standard bundle
-names and IDs in `/Applications` and `~/Applications`. If an app installed
-elsewhere is not detected, open it once from Finder and try again.
+(including Microsoft 365), WPS, or LibreOffice, refresh detection in settings
+and reopen the Finder menu. NewToFile checks registered apps first, then checks
+standard bundle names and IDs in `/Applications` and `~/Applications`. If an app
+installed elsewhere is not detected, open it once from Finder and try again.
+Open after creation uses the default macOS file handler, not a forced editor.
 
 An external `newtofile://` request only prefills the visible form; it does not
 write a file until the user confirms creation. The main app/helper are not App
@@ -87,7 +89,7 @@ See [release instructions](docs/releasing.md) for signing and publication.
 
 Tests cover UI state/input/appearance, URL validation, preferences, exclusive
 and concurrent creation, symlinks, helper integration and OOXML structure.
-Automated integrity tests do not replace opening documents in Office/WPS or
+Automated integrity tests do not replace opening documents in Office, WPS, or LibreOffice, or
 clean-machine Finder/Gatekeeper tests. Live AppKit material should be checked
 manually in both system appearances.
 
@@ -106,9 +108,9 @@ the app. Optionally remove that preferences directory; keep created documents.
 
 [MIT](LICENSE), copyright logdns. Bundled dependency notices are preserved in
 `Resources/ThirdParty`. See [CONTRIBUTING](CONTRIBUTING.md), [CHANGELOG](CHANGELOG.md),
-[security review](docs/security-audit.md), [v0.2.4 scoped review](docs/security-review-0.2.4.md),
+[security review](docs/security-audit.md), [v0.2.5 scoped review](docs/security-review-0.2.5.md),
 and [SECURITY](SECURITY.md).
 
 [Version 0.2.1 validation record](docs/validation.md)
 
-[Self-signing policy and fingerprint](docs/self-signing.md) · [v0.2.4 validation](docs/validation-0.2.4.md)
+[Self-signing policy and fingerprint](docs/self-signing.md) · [v0.2.5 validation](docs/validation-0.2.5.md)

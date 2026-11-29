@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.5 - 2026-11-29
+
+- Detect LibreOffice and enable DOCX, XLSX and PPTX compatibility formats.
+- Add native ODT, ODS and ODP templates for Writer, Calc and Impress in the
+  main window and Finder's New File menu.
+
 ## 0.2.4 - 2026-11-18
 
 - Detect Microsoft Word, Excel, and PowerPoint in standard Applications folders

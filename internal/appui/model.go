@@ -23,7 +23,7 @@ type Actions struct {
 	PreferencesChanged func()
 }
 
-const Version = "0.2.4"
+const Version = "0.2.5"
 
 type Model struct {
 	Preferences
@@ -43,16 +43,16 @@ type Model struct {
 
 func New(preferences Preferences) *Model {
 	return &Model{Preferences: preferences, Kind: "txt", Name: "未命名", Category: "all", Page: "create",
-		Kinds: slices.Clone(filebridge.Kinds[:6]), Office: "正在检测 Office / WPS…"}
+		Kinds: slices.Clone(filebridge.TextKinds), Office: "正在检测办公应用…"}
 }
 
 func (m *Model) VisibleKinds() []string {
 	var kinds []string
 	for _, kind := range m.Kinds {
-		if m.Category == "office" && !isOffice(kind) {
+		if m.Category == "office" && !filebridge.IsOfficeKind(kind) {
 			continue
 		}
-		if m.Category == "text" && isOffice(kind) {
+		if m.Category == "text" && filebridge.IsOfficeKind(kind) {
 			continue
 		}
 		kinds = append(kinds, kind)
@@ -101,7 +101,7 @@ func (m *Model) Accept(request filebridge.Request) {
 	m.Directory, m.Name, m.LastCreated, m.Error = request.Directory, "未命名", "", ""
 	if !slices.Contains(m.Kinds, m.Kind) {
 		m.Kind = "txt"
-		m.Error = "此办公格式暂不可用，请刷新 Office / WPS 检测后重试。"
+		m.Error = "此办公格式暂不可用，请刷新办公应用检测后重试。"
 	}
 }
 
@@ -118,8 +118,6 @@ func (m *Model) LocationName() string {
 	}
 }
 
-func isOffice(kind string) bool { return kind == "docx" || kind == "xlsx" || kind == "pptx" }
-
 type format struct{ title, detail, color string }
 
 var formats = map[string]format{
@@ -132,4 +130,7 @@ var formats = map[string]format{
 	"docx": {"Word 文档", "一页空白办公文档", "#377AC5"},
 	"xlsx": {"Excel 工作簿", "一个空白工作表", "#388568"},
 	"pptx": {"PowerPoint", "一张 16:9 空白幻灯片", "#CE7953"},
+	"odt":  {"Writer 文档", "LibreOffice 原生文档", "#377AC5"},
+	"ods":  {"Calc 工作簿", "LibreOffice 原生表格", "#388568"},
+	"odp":  {"Impress 演示文稿", "LibreOffice 原生演示", "#CE7953"},
 }

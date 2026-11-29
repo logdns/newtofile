@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build minimal, self-contained OOXML documents with no external dependencies."""
+"""Build minimal, self-contained OOXML and OpenDocument templates."""
 from pathlib import Path
 import zipfile
 
@@ -11,6 +11,14 @@ W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 S = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
 P = "http://schemas.openxmlformats.org/presentationml/2006/main"
 A = "http://schemas.openxmlformats.org/drawingml/2006/main"
+ODF = "urn:oasis:names:tc:opendocument:xmlns:"
+XML_HEADER = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+
+
+def write_entry(archive, path, content, compression=zipfile.ZIP_DEFLATED):
+    info = zipfile.ZipInfo(path, date_time=(2026, 1, 1, 0, 0, 0))
+    info.compress_type = compression
+    archive.writestr(info, content)
 
 
 def relationships(entries):
@@ -32,10 +40,7 @@ def package(extension, files, content_types, main):
     files["_rels/.rels"] = relationships([("rId1", "officeDocument", main)])
     with zipfile.ZipFile(DEST / f"blank.{extension}", "w", zipfile.ZIP_DEFLATED) as archive:
         for path, content in sorted(files.items()):
-            # Stable timestamps make rebuilds byte-for-byte reproducible.
-            info = zipfile.ZipInfo(path, date_time=(2026, 1, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
-            archive.writestr(info, '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + content)
+            write_entry(archive, path, XML_HEADER + content)
 
 
 def word():
@@ -118,9 +123,47 @@ def powerpoint():
     package("pptx", files, content_types, "ppt/presentation.xml")
 
 
+def open_document(extension, kind, body, styles=None):
+    mime = f"application/vnd.oasis.opendocument.{kind}"
+    content_namespaces = " ".join(
+        f'xmlns:{prefix}="{ODF}{name}:1.0"' for prefix, name in
+        [("office", "office"), ("text", "text"), ("table", "table"), ("draw", "drawing")]
+    )
+    files = {"content.xml": f'<office:document-content {content_namespaces} office:version="1.3">'
+             f'<office:body><office:{kind}>{body}</office:{kind}></office:body></office:document-content>'}
+    if styles:
+        files["styles.xml"] = styles
+    files["META-INF/manifest.xml"] = (
+        f'<manifest:manifest xmlns:manifest="{ODF}manifest:1.0" manifest:version="1.3">'
+        f'<manifest:file-entry manifest:full-path="/" manifest:media-type="{mime}" manifest:version="1.3"/>'
+        + "".join(f'<manifest:file-entry manifest:full-path="{name}" manifest:media-type="text/xml"/>'
+                  for name in files)
+        + "</manifest:manifest>"
+    )
+    with zipfile.ZipFile(DEST / f"blank.{extension}", "w") as archive:
+        write_entry(archive, "mimetype", mime, zipfile.ZIP_STORED)
+        for path, content in sorted(files.items()):
+            write_entry(archive, path, XML_HEADER + content)
+
+
+def libreoffice():
+    open_document("odt", "text", "<text:p/>")
+    open_document("ods", "spreadsheet", '<table:table table:name="Sheet1">'
+                  '<table:table-row><table:table-cell/></table:table-row></table:table>')
+    open_document("odp", "presentation", '<draw:page draw:name="Slide 1" draw:master-page-name="Default"/>',
+                  f'<office:document-styles xmlns:office="{ODF}office:1.0" xmlns:style="{ODF}style:1.0" '
+                  f'xmlns:fo="{ODF}xsl-fo-compatible:1.0" office:version="1.3">'
+                  '<office:automatic-styles><style:page-layout style:name="Wide">'
+                  '<style:page-layout-properties fo:page-width="28cm" fo:page-height="15.75cm" '
+                  'style:print-orientation="landscape"/></style:page-layout></office:automatic-styles>'
+                  '<office:master-styles><style:master-page style:name="Default" style:page-layout-name="Wide"/>'
+                  '</office:master-styles></office:document-styles>')
+
+
 if __name__ == "__main__":
     DEST.mkdir(parents=True, exist_ok=True)
     word()
     excel()
     powerpoint()
-    print("Generated DOCX, XLSX and PPTX templates.")
+    libreoffice()
+    print("Generated DOCX, XLSX, PPTX, ODT, ODS and ODP templates.")
