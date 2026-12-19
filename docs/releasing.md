@@ -2,13 +2,15 @@
 
 ## Prerequisites
 
-Use a macOS host with Go 1.27.1+, Xcode/macOS SDK and Python 3. Dependencies are
+Use a macOS host with Go 1.27.5+, Xcode/macOS SDK and Python 3. Dependencies are
 pinned in `go.mod`/`go.sum`; use `go mod download` for initial provisioning.
 Review dependency licenses in `Resources/ThirdParty` when upgrading them.
 
 ## Local Validation
 
 ```sh
+go mod verify
+go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
 go test ./...
 go test -race ./...
 go vet ./...
@@ -51,6 +53,9 @@ The lower-level build script still reuses a caller-specified existing bundle. Re
 commit alongside final package digests in the release manifest.
 Verify all three Mach-O executables with `file` and `lipo -archs`, and verify
 each bundle with `codesign --verify --deep --strict`.
+Check each packaged Go executable with
+`go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 -mode=binary PATH_TO_EXECUTABLE`.
+Use a patched Apple SDK and record the selected toolchain in the manifest.
 
 The default is ad-hoc signing. Preview releases must say **not notarized** and
 explain Gatekeeper/Finder extension limitations. Do not use unrelated signing

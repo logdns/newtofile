@@ -1,12 +1,12 @@
 # NewToFile · 随处新建文件
 
-一个使用 [MyGo Native UI](https://mygo.egoist.dev/docs/ui) 编写的原生 macOS 小工具。主界面为 Go / MyGo 0.4.8，使用 Metal 和 Core Text 绘制，不使用 HTML、JavaScript 或 WebView；Finder 扩展与安全文件创建核心保留 Swift / AppKit 实现。
+一个使用 [MyGo Native UI](https://mygo.egoist.dev/docs/ui) 编写的原生 macOS 小工具。主界面为 Go / MyGo 0.11.1，使用 Metal 和 Core Text 绘制，不使用 HTML、JavaScript 或 WebView；Finder 扩展与安全文件创建核心保留 Swift / AppKit 实现。
 
 在 Finder 文件夹或桌面的右键菜单里选择「新建文件」，输入名称后创建文件；也可以从菜单栏入口选择任意文件夹。
 
 [English](README.en.md) · [下载预览版](https://github.com/logdns/newtofile/releases) · [GitHub](https://github.com/logdns/newtofile) · [官方网站](https://www.xinai.de/) · [更新记录](CHANGELOG.md)
 
-> v0.2.5 公开包使用 NewToFile 独立证书自签名，仍为未公证预览版。请阅读安装限制，勿关闭系统安全保护。
+> v0.2.6 公开包使用 NewToFile 独立证书自签名，仍为未公证预览版。请阅读安装限制，勿关闭系统安全保护。
 
 [首次打不开？两种解决方法](#macos-首次打不开两种解决方法) · [启用 Finder 右键扩展（图文）](#启用-finder-右键扩展图文)
 
@@ -39,8 +39,8 @@
 ## 环境
 
 - macOS 13 Ventura 或更高版本。
-- 构建需要 Go 1.27.1 或更高版本、Xcode / 对应 SDK 和 Python 3。可先运行 `go version` 和 `xcode-select -p` 检查工具链。
-- `go.mod` / `go.sum` 固定 MyGo 0.4.8 及依赖；首次构建需要下载 Go 模块，安装后的 App 运行不需要联网。
+- 构建需要 Go 1.27.5 或更高版本、Xcode / 对应 SDK 和 Python 3。可先运行 `go version` 和 `xcode-select -p` 检查工具链。
+- `go.mod` / `go.sum` 固定 MyGo 0.11.1 及依赖；首次构建需要下载 Go 模块，安装后的 App 运行不需要联网。
 - `Package.swift` 用于 Swift 核心库和测试；App、Swift 文件服务与 Finder 扩展由构建脚本直接编译、打包，不需要 Node.js、前端构建或 XcodeGen。
 
 ## 构建与安装
@@ -152,7 +152,7 @@ python3 scripts/test_app.py
 
 ## 签名与分发
 
-GitHub Releases 提供 Apple Silicon / Intel 分开的 ZIP 和 DMG 预览包，以及 `SHA256SUMS.txt`。v0.2.5 产物为独立证书自签名，**尚未通过 Apple 公证**，不是生产就绪的正式安装包。Gatekeeper 可能阻止启动，Finder 扩展在部分系统上可能要求有效的开发签名。Intel 包为交叉构建，尚需 Intel 实机验收。
+GitHub Releases 提供 Apple Silicon / Intel 分开的 ZIP 和 DMG 预览包，以及 `SHA256SUMS.txt`。v0.2.6 产物为独立证书自签名，**尚未通过 Apple 公证**，不是生产就绪的正式安装包。Gatekeeper 可能阻止启动，Finder 扩展在部分系统上可能要求有效的开发签名。Intel 包为交叉构建，尚需 Intel 实机验收。
 
 下载与电脑架构匹配的包，将 App 拖入「应用程序」。可先运行 `shasum -a 256 -c SHA256SUMS.txt` 核对同目录下载的全部资产。若系统提示无法验证开发者，优先从源码构建；仅对确认来源的 App 使用系统设置提供的「仍要打开」操作。不同 macOS 版本对未公证 App 的限制不同，此操作不保证可用。**不要全局禁用 Gatekeeper，也不要对整个下载目录递归移除隔离标记。**
 
@@ -197,8 +197,9 @@ Finder 扩展在沙盒中运行，只负责菜单和路径；通过 `newtofile:/
 - v0.2.3 关于链接的限定范围源码审查：[审计记录](docs/security-review-0.2.3.md)。
 - v0.2.4 办公应用检测的限定范围源码审查：[审计记录](docs/security-review-0.2.4.md)。
 - v0.2.5 LibreOffice 适配的限定范围源码审查：[审计记录](docs/security-review-0.2.5.md)。
+- v0.2.1 至 v0.2.5 用户请安装 v0.2.6 安全更新。[依赖扫描、系统补丁与适用范围](docs/security-review-0.2.6.md)
 - 卸载：先禁用 Finder 扩展、退出菜单栏 App，再移除应用；如不需要保留偏好，可删除 `~/Library/Application Support/NewToFile/`。不要删除你创建的文档。
 
 [Version 0.2.1 validation record](docs/validation.md)
 
-[自签名说明与证书指纹](docs/self-signing.md) · [v0.2.5 验证记录](docs/validation-0.2.5.md)
+[自签名说明与证书指纹](docs/self-signing.md) · [v0.2.6 验证记录](docs/validation-0.2.6.md)

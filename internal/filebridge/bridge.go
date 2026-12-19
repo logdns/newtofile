@@ -12,6 +12,7 @@ import (
 	"slices"
 	"strings"
 	"time"
+	"unicode/utf8"
 )
 
 type Request struct {
@@ -68,16 +69,18 @@ func KnownKind(kind string) bool { return slices.Contains(TextKinds, kind) || Is
 // ParseURL never performs a write. Finder requests only prefill the visible form.
 func ParseURL(raw string) (Request, error) {
 	u, err := url.Parse(raw)
-	if err != nil || u.Scheme != "newtofile" {
+	if err != nil || u.Scheme != "newtofile" || u.User != nil || u.Path != "" || u.Fragment != "" {
 		return Request{}, errors.New("无效的新建文件链接")
 	}
-	if u.Host == "settings" {
+	if u.Host == "settings" && u.RawQuery == "" {
 		return Request{Operation: "settings"}, nil
 	}
 	q, err := url.ParseQuery(u.RawQuery)
-	if err != nil || u.Host != "create" || !KnownKind(q.Get("type")) ||
-		!filepath.IsAbs(q.Get("directory")) || strings.ContainsRune(q.Get("directory"), 0) {
+	directory := q.Get("directory")
+	if err != nil || u.Host != "create" || len(q) != 2 || len(q["type"]) != 1 || len(q["directory"]) != 1 ||
+		!KnownKind(q.Get("type")) || !utf8.ValidString(directory) || !filepath.IsAbs(directory) ||
+		strings.ContainsRune(directory, 0) {
 		return Request{}, errors.New("无效的新建文件链接")
 	}
-	return Request{Operation: "create", Kind: q.Get("type"), Directory: q.Get("directory")}, nil
+	return Request{Operation: "create", Kind: q.Get("type"), Directory: directory}, nil
 }

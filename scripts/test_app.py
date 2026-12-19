@@ -53,6 +53,12 @@ class PackagedAppTests(unittest.TestCase):
                         self.assertIn("error", call(operation="create", kind=kind, name="Note", directory=directory))
             self.assertEqual(list(Path(directory).iterdir()), [])
 
+    def test_oversized_request_is_rejected_before_creation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            response = call(operation="create", kind="txt", name="Note", directory=directory, padding="x" * 65536)
+            self.assertIn("error", response)
+            self.assertEqual(list(Path(directory).iterdir()), [])
+
 
 if __name__ == "__main__":
     unittest.main()

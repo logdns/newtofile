@@ -5,7 +5,7 @@ Chinese or English. Please search existing issues before opening a new one.
 
 ## Development
 
-Use macOS 13+, Go 1.27.1+, Xcode with its macOS SDK, and Python 3.
+Use macOS 13+, Go 1.27.5+, Xcode with its macOS SDK, and Python 3.
 See [README](README.md) and [release instructions](docs/releasing.md).
 Run the Go, Swift, template, packaged-helper, and appearance checks documented
 in the README. Include a regression test with behavioral changes.

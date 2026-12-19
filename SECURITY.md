@@ -2,8 +2,10 @@
 
 ## Supported Versions
 
-Security fixes target the newest published version. Upgrade before reporting a
-problem. The project does not currently promise an SLA or backports.
+Upgrade v0.2.1 through v0.2.5 to v0.2.6 or newer on both Apple Silicon and
+Intel. The [December security review](docs/security-review-0.2.6.md) covers
+the affected build toolchain, component updates and macOS patch levels.
+Security fixes target the newest published version.
 
 ## Reporting a Vulnerability
 
@@ -33,8 +35,8 @@ on a best-effort basis and coordinate disclosure after remediation.
 
 ## Distribution Limits
 
-v0.2.2 previews use a dedicated NewToFile self-signed code-signing certificate;
-v0.2.1 uses ad-hoc signing. Both are **not Apple notarized**. The self-signed
+Previews from v0.2.2 use dedicated NewToFile self-signed code-signing certificates.
+v0.2.1 used ad-hoc signing. Apple notarization is pending. The self-signed
 certificate is not an Apple Developer ID or a system-trusted publisher identity.
 Gatekeeper may block them and Finder extension registration may differ across
 systems. Checksums detect transfer corruption; they are not an independent

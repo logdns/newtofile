@@ -3,7 +3,7 @@
 [中文](README.md) · [Preview Downloads](https://github.com/logdns/newtofile/releases) · [GitHub](https://github.com/logdns/newtofile) · [Website](https://www.xinai.de/)
 
 A small native macOS utility for creating files from Finder or the desktop.
-The Go interface uses [MyGo 0.4.8](https://mygo.egoist.dev/docs/ui), Metal and
+The Go interface uses [MyGo 0.11.1](https://mygo.egoist.dev/docs/ui), Metal and
 Core Text, not a WebView. A Swift Finder Sync extension adds the context menu,
 and a bundled Swift helper performs file creation.
 
@@ -40,7 +40,7 @@ switch under NewToFile. Enable the entry belonging to NewToFile and verify the
 context menu; the implementation uses Finder Sync. Screenshot sources and
 limitations are documented in [the image index](docs/screenshots/README.md).
 
-**v0.2.5 packages use a dedicated certificate-backed self-signature, are not Apple notarized, and remain previews.**
+**v0.2.6 packages use a dedicated certificate-backed self-signature, are not Apple notarized, and remain previews.**
 The earlier v0.2.2 used a separate self-signed identity and v0.2.1 used ad-hoc signing; neither establishes Apple publisher trust.
 Gatekeeper may block launch; extension activation varies by macOS/signing state.
 Prefer building from source if needed. Only use the system's per-app Open Anyway
@@ -68,7 +68,7 @@ Sandbox apps, while the Finder extension is sandboxed. See [SECURITY](SECURITY.m
 
 ## Build and Test
 
-Requires Go 1.27.1+, Xcode/macOS SDK and Python 3 on macOS.
+Requires Go 1.27.5+, Xcode/macOS SDK and Python 3 on macOS.
 
 ```sh
 go mod download
@@ -108,9 +108,9 @@ the app. Optionally remove that preferences directory; keep created documents.
 
 [MIT](LICENSE), copyright logdns. Bundled dependency notices are preserved in
 `Resources/ThirdParty`. See [CONTRIBUTING](CONTRIBUTING.md), [CHANGELOG](CHANGELOG.md),
-[security review](docs/security-audit.md), [v0.2.5 scoped review](docs/security-review-0.2.5.md),
+[security review](docs/security-audit.md), [v0.2.6 scoped review](docs/security-review-0.2.6.md),
 and [SECURITY](SECURITY.md).
 
 [Version 0.2.1 validation record](docs/validation.md)
 
-[Self-signing policy and fingerprint](docs/self-signing.md) · [v0.2.5 validation](docs/validation-0.2.5.md)
+[Self-signing policy and fingerprint](docs/self-signing.md) · [v0.2.6 validation](docs/validation-0.2.6.md)

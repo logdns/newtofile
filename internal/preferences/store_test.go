@@ -1,6 +1,7 @@
 package preferences
 
 import (
+	"bytes"
 	"newtofile/internal/appui"
 	"os"
 	"path/filepath"
@@ -30,6 +31,18 @@ func TestInvalidPreferenceValuesFallBack(t *testing.T) {
 	}
 	got, err := Load(path, appui.Preferences{Directory: "/tmp"})
 	if err != nil || got.Directory != "/tmp" || got.Appearance != 0 {
+		t.Fatalf("got=%+v err=%v", got, err)
+	}
+}
+
+func TestOversizedPreferencesReturnDefaults(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "preferences.json")
+	data := append([]byte(`{"appearance":2}`), bytes.Repeat([]byte(" "), maxPreferencesBytes)...)
+	if err := os.WriteFile(path, data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	defaults := appui.Preferences{Directory: "/tmp"}
+	if got, err := Load(path, defaults); err == nil || got != defaults {
 		t.Fatalf("got=%+v err=%v", got, err)
 	}
 }

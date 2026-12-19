@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.6 - 2026-12-19
+
+- Security update for v0.2.1 through v0.2.5 on Apple Silicon and Intel.
+  Rebuild with Go 1.27.5 and refresh MyGo, PureGo and Go modules.
+- Validate Finder link fields, preserve literal plus signs and semicolons in
+  folder names, and bound preferences and helper input to 64 KiB each.
+- Refresh pinned CI tools and check module integrity and known Go advisories.
+
 ## 0.2.5 - 2026-11-29
 
 - Detect LibreOffice and enable DOCX, XLSX and PPTX compatibility formats.

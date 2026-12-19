@@ -2,25 +2,38 @@ package preferences
 
 import (
 	"encoding/json"
+	"errors"
+	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"newtofile/internal/appui"
 )
 
+const maxPreferencesBytes = 64 * 1024
+
 func Load(path string, defaults appui.Preferences) (appui.Preferences, error) {
-	data, err := os.ReadFile(path)
+	file, err := os.Open(path)
 	if os.IsNotExist(err) {
 		return defaults, nil
 	}
 	if err != nil {
 		return defaults, err
 	}
+	defer file.Close()
+	data, err := io.ReadAll(io.LimitReader(file, maxPreferencesBytes+1))
+	if err != nil {
+		return defaults, err
+	}
+	if len(data) > maxPreferencesBytes {
+		return defaults, errors.New("preferences exceed size limit")
+	}
 	result := defaults
 	if err := json.Unmarshal(data, &result); err != nil {
 		return defaults, err
 	}
-	if !filepath.IsAbs(result.Directory) {
+	if !filepath.IsAbs(result.Directory) || strings.ContainsRune(result.Directory, 0) {
 		result.Directory = defaults.Directory
 	}
 	if result.Appearance < 0 || result.Appearance > 2 {

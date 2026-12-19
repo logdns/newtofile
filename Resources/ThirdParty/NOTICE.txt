@@ -1,10 +1,10 @@
 NewToFile uses the following open-source components:
 
-MyGo v0.4.8
+MyGo v0.11.1
 https://github.com/egoist/mygo
 License: MIT (MyGo-LICENSE)
 
-PureGo v0.11.1
+PureGo v0.11.3
 https://github.com/ebitengine/purego
 License: Apache-2.0 (PureGo-LICENSE)
 
@@ -13,8 +13,16 @@ https://github.com/go-text/typesetting
 License: BSD-3-Clause / Unlicense (Typesetting-LICENSE)
 HarfBuzz notices are included in HarfBuzz-LICENSE.
 
-Go image v0.46.0
+Go image v0.49.0
 https://pkg.go.dev/golang.org/x/image
 License: BSD-3-Clause (Go-Image-LICENSE)
+
+Go text v0.45.0
+https://pkg.go.dev/golang.org/x/text
+License: BSD-3-Clause (same text as Go-Image-LICENSE)
+
+Go net v0.65.0 (cross-platform module dependency)
+https://pkg.go.dev/golang.org/x/net
+License: BSD-3-Clause (same text as Go-Image-LICENSE)
 
 The full license texts are included alongside this notice.

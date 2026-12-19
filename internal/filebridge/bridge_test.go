@@ -29,6 +29,21 @@ func TestSettingsURL(t *testing.T) {
 	}
 }
 
+func TestFinderRejectsAmbiguousLinks(t *testing.T) {
+	for _, raw := range []string{
+		"newtofile://create?type=txt&directory=/tmp&directory=/var",
+		"newtofile://create?type=txt&type=md&directory=/tmp",
+		"newtofile://user@create?type=txt&directory=/tmp",
+		"newtofile://create/extra?type=txt&directory=/tmp",
+		"newtofile://create?type=txt&directory=/tmp%FF",
+		"newtofile://create?type=txt&directory=/tmp#extra",
+	} {
+		if _, err := ParseURL(raw); err == nil {
+			t.Fatal(raw)
+		}
+	}
+}
+
 func TestFinderURLAcceptsOpenDocumentFormats(t *testing.T) {
 	for _, kind := range []string{"odt", "ods", "odp"} {
 		request, err := ParseURL("newtofile://create?type=" + kind + "&directory=/tmp")

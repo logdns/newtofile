@@ -25,7 +25,15 @@ func respond(_ response: HelperResponse) {
 }
 
 do {
-    let input = FileHandle.standardInput.readDataToEndOfFile()
+    let inputLimit = 64 * 1024
+    var input = Data()
+    while let chunk = try FileHandle.standardInput.read(upToCount: inputLimit + 1 - input.count), !chunk.isEmpty {
+        input.append(chunk)
+        if input.count > inputLimit {
+            respond(HelperResponse(error: "文件操作请求过大。"))
+            exit(0)
+        }
+    }
     let request = try JSONDecoder().decode(HelperRequest.self, from: input)
     switch request.operation {
     case "detect":

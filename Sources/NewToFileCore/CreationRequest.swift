@@ -17,13 +17,18 @@ public struct CreationRequest {
             URLQueryItem(name: "type", value: kind.rawValue),
             URLQueryItem(name: "directory", value: directory.path)
         ]
+        components.percentEncodedQuery = components.percentEncodedQuery?
+            .replacingOccurrences(of: "+", with: "%2B")
+            .replacingOccurrences(of: ";", with: "%3B")
         return components.url!
     }
 
     public init?(url: URL) {
         guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
               components.scheme == "newtofile", components.host == "create",
-              let items = components.queryItems,
+              components.user == nil, components.password == nil, components.port == nil,
+              components.path.isEmpty, components.fragment == nil,
+              let items = components.queryItems, items.count == 2,
               let type = items.first(where: { $0.name == "type" })?.value,
               let kind = FileKind(rawValue: type),
               let path = items.first(where: { $0.name == "directory" })?.value,

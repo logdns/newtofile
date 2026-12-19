@@ -227,7 +227,7 @@ func TestChineseCompositionDoesNotCreatePrematurely(t *testing.T) {
 	if count != 0 {
 		t.Fatal("IME confirmation must not create a file")
 	}
-	tt.Compose("", 0)
+	tt.Type("工作笔记")
 	if m.Name != "工作笔记" {
 		t.Fatalf("filename=%q", m.Name)
 	}

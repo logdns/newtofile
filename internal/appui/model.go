@@ -23,7 +23,7 @@ type Actions struct {
 	PreferencesChanged func()
 }
 
-const Version = "0.2.5"
+const Version = "0.2.6"
 
 type Model struct {
 	Preferences

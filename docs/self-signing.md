@@ -1,5 +1,12 @@
 # NewToFile Certificate Self-Signing
 
+## v0.2.6 Identity
+
+The public certificate for `NewToFile macOS Self-Signed Release v0.2.6`
+is [NewToFile-SelfSigned-0.2.6.pem](signing/NewToFile-SelfSigned-0.2.6.pem).
+Its SHA-256 fingerprint is
+`2C:D8:D0:A9:B7:B1:3B:C0:B0:35:93:24:8B:49:C7:92:C1:BE:14:65:74:DF:C0:7E:BA:E3:2C:A4:9E:F2:0F:33`.
+
 ## v0.2.5 Identity
 
 The dedicated `NewToFile macOS Self-Signed Release v0.2.5` identity has public
